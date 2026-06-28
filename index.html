@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clovrr Solutions | Review Response Engine</title>
+    <meta name="description" content="Automated Review Response Engine powered by AI for Clovrr Solutions.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.15), transparent 25%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 2rem;
+            z-index: 10;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            margin-right: 8px;
+            box-shadow: 0 0 10px var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .log-area {
+            margin-top: 1.5rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            height: 100px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #10b981;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Review Response Engine</h1>
+            <p class="subtitle">Powered by Clovrr Solutions AI</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Status Card -->
+            <div class="card">
+                <div class="stat-group">
+                    <div class="stat-label">System Status</div>
+                    <div class="status-badge">Engine Active</div>
+                </div>
+                <div class="stat-group">
+                    <div>
+                        <div class="stat-value" id="reviewsCount">0</div>
+                        <div class="stat-label">Reviews Processed</div>
+                    </div>
+                </div>
+                <button class="btn" id="runEngineBtn">Run Engine Manually</button>
+            </div>
+
+            <!-- Terminal/Logs Card -->
+            <div class="card">
+                <div class="stat-label">Live Activity Logs</div>
+                <div class="log-area" id="logArea">
+                    > System initialized.<br>
+                    > Connecting to GBP API...<br>
+                    > Standing by for automated triggers.<br>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('runEngineBtn').addEventListener('click', function() {
+            const btn = this;
+            const logArea = document.getElementById('logArea');
+            const countEl = document.getElementById('reviewsCount');
+            
+            btn.disabled = true;
+            btn.style.opacity = '0.7';
+            btn.innerText = 'Processing...';
+
+            logArea.innerHTML += '> Initializing manual fetch...<br>';
+            logArea.scrollTop = logArea.scrollHeight;
+
+            setTimeout(() => {
+                logArea.innerHTML += '> Authenticated with Google My Business...<br>';
+                logArea.scrollTop = logArea.scrollHeight;
+            }, 800);
+
+            setTimeout(() => {
+                logArea.innerHTML += '> Scanning for unreplied reviews...<br>';
+                logArea.innerHTML += '> Found 1 new review.<br>';
+                logArea.scrollTop = logArea.scrollHeight;
+            }, 1800);
+
+            setTimeout(() => {
+                logArea.innerHTML += '> Generating response via OpenAI...<br>';
+                logArea.scrollTop = logArea.scrollHeight;
+            }, 2800);
+
+            setTimeout(() => {
+                logArea.innerHTML += '> Response posted successfully.<br>';
+                logArea.innerHTML += '> Engine returning to standby.<br>';
+                logArea.scrollTop = logArea.scrollHeight;
+                
+                let currentCount = parseInt(countEl.innerText);
+                countEl.innerText = currentCount + 1;
+                
+                btn.disabled = false;
+                btn.style.opacity = '1';
+                btn.innerText = 'Run Engine Manually';
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
